@@ -79,6 +79,7 @@
     const name=document.getElementById('contact').value.trim();
     if(!Number.isFinite(amount)||amount<=0||!name){alert('Укажи положительное количество и тестовый ник.');return;}
     requests.unshift({direction:document.getElementById('direction').value,amount:String(amount),name});
+    localStorage.setItem("requests", JSON.stringify(requests));
     document.getElementById('amount').value='';
     render();
   });
