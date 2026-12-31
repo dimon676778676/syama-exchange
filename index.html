@@ -62,7 +62,7 @@
 <footer>SYAMA EXCHANGE · Учебный демонстрационный проект · 2026</footer>
 <script>
   const list = document.getElementById('list');
-  const requests = [];
+  const requests = JSON.parse(localStorage.getItem("requests") || "[]");
   function render(){
     if(!requests.length){list.className='empty';list.textContent='Пока заявок нет. Добавь первую тестовую заявку слева.';return;}
     list.className='';
