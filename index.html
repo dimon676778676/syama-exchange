@@ -1,20 +1,88 @@
 <!DOCTYPE html>
-  <html lang="ru">
-  <head>
-  <meta charset="UTF-8"
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SYAMA EXCHANGE</title>
   <style>
-  body { margin: 0; background: #080d1b; color: white; font-family: Airal, sans-serif; }
-header { background: #111c32; padding: 25px: text-aling: center; }
-h1 { color: #65a5ff; }
-</style>
-  </head>
-  <body>
-  <header>
-  <h1>SYAMA EXCHANGE</h1>
-  <p>Платформа для обмена цифровыми активами</p>
-  </header>
-  </body>
-  </html>
-  
+    :root{--bg:#08111f;--panel:#111e30;--line:#24354c;--text:#eef5ff;--muted:#9aabc1;--mint:#55e0b3}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at top,#142942 0,#08111f 48%);color:var(--text);font:16px Arial,sans-serif}
+    header{display:flex;justify-content:space-between;align-items:center;padding:22px max(5%,calc((100% - 1100px)/2));border-bottom:1px solid var(--line)}
+    .logo{font-size:22px;font-weight:800;letter-spacing:1px}.logo span{color:var(--mint)}
+    nav a{color:var(--muted);text-decoration:none;margin-left:20px}
+    main{max-width:1000px;margin:55px auto;padding:0 20px}
+    .hero{text-align:center;margin-bottom:35px}.tag{color:var(--mint);font-size:13px;letter-spacing:2px}
+    h1{font-size:clamp(32px,6vw,52px);margin:14px 0}.hero p{color:var(--muted);line-height:1.6}
+    .layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .card{background:rgba(17,30,48,.95);border:1px solid var(--line);border-radius:18px;padding:24px}
+    h2{font-size:20px;margin:0 0 18px}
+    label{display:block;color:var(--muted);font-size:13px;margin:14px 0 7px}
+    input,select{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0b1727;color:var(--text);font-size:16px}
+    button{width:100%;padding:14px;border:0;border-radius:10px;background:var(--mint);color:#062018;font-weight:800;font-size:15px;margin-top:18px;cursor:pointer}
+    button.secondary{background:#20344d;color:var(--text)}
+    .notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
+    .offer{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+    .offer strong{display:block;margin-bottom:6px}.offer small{color:var(--muted)}
+    .empty{color:var(--muted);line-height:1.5}
+    footer{text-align:center;color:var(--muted);padding:35px 15px;font-size:12px}
+    @media(max-width:700px){.layout{grid-template-columns:1fr}header{padding:18px 5%}nav a{margin-left:10px}main{margin-top:35px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">SYAMA <span>EXCHANGE</span></div>
+  <nav><a href="#exchange">Обмен</a><a href="#offers">Заявки</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="tag">ДЕМО-ПЛАТФОРМА</div>
+    <h1>Обмен в одном месте</h1>
+    <p>Создавай тестовые заявки и смотри, как может работать площадка SYAMA EXCHANGE.</p>
+  </section>
+  <div class="layout">
+    <section class="card" id="exchange">
+      <h2>Создать тестовую заявку</h2>
+      <label for="direction">Направление</label>
+      <select id="direction"><option>USDT → BTC</option><option>BTC → USDT</option><option>USDT → TRX</option><option>TRX → USDT</option></select>
+      <label for="amount">Количество (тестовое)</label>
+      <input id="amount" type="number" min="0" step="any" placeholder="Например, 25">
+      <label for="contact">Имя или ник (не указывай личные данные)</label>
+      <input id="contact" maxlength="30" placeholder="Например, User123">
+      <button id="create">Добавить тестовую заявку</button>
+      <p class="notice">Это учебный макет. Здесь нет настоящих счетов, переводов, криптовалюты или денежных операций. Не вводи пароли, номера карт и личные данные.</p>
+    </section>
+    <section class="card" id="offers">
+      <h2>Тестовые заявки</h2>
+      <div id="list" class="empty">Пока заявок нет. Добавь первую тестовую заявку слева.</div>
+      <button class="secondary" id="clear">Очистить список</button>
+    </section>
+  </div>
+</main>
+<footer>SYAMA EXCHANGE · Учебный демонстрационный проект · 2026</footer>
+<script>
+  const list = document.getElementById('list');
+  const requests = [];
+  function render(){
+    if(!requests.length){list.className='empty';list.textContent='Пока заявок нет. Добавь первую тестовую заявку слева.';return;}
+    list.className='';
+    list.innerHTML='';
+    requests.forEach((r,i)=>{
+      const item=document.createElement('div');item.className='offer';
+      const title=document.createElement('strong');title.textContent=r.direction+' · '+r.amount;
+      const detail=document.createElement('small');detail.textContent='Автор: '+r.name+' · ТЕСТОВАЯ ЗАЯВКА №'+(i+1);
+      item.append(title,detail);list.append(item);
+    });
+  }
+  document.getElementById('create').addEventListener('click',()=>{
+    const amount=Number(document.getElementById('amount').value);
+    const name=document.getElementById('contact').value.trim();
+    if(!Number.isFinite(amount)||amount<=0||!name){alert('Укажи положительное количество и тестовый ник.');return;}
+    requests.unshift({direction:document.getElementById('direction').value,amount:String(amount),name});
+    document.getElementById('amount').value='';
+    render();
+  });
+  document.getElementById('clear').addEventListener('click',()=>{requests.length=0;render();});
+</script>
+</body>
+</html>
